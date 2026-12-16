@@ -457,32 +457,6 @@ footer .footer-contact a {
   margin-left: 0.5rem;
   font-size: 0.9em;
 }
-#home .hero .studio-note {
-  max-width: 620px;
-  margin-top: 2rem;
-  padding-top: 1.1rem;
-  border-top: 1px solid rgba(245, 247, 252, 0.24);
-}
-#home .hero .studio-note h2 {
-  margin: 0 0 0.35rem;
-  font-size: 1rem;
-  letter-spacing: -0.02em;
-}
-#home .hero .studio-note p {
-  margin: 0 0 0.7rem;
-  color: rgba(245, 247, 252, 0.78);
-  font-size: 0.92rem;
-}
-#home .hero .studio-note a {
-  display: inline-block;
-  margin: 0.15rem 1rem 0.15rem 0;
-  color: #2563eb;
-  overflow-wrap: anywhere;
-}
-#home .hero .studio-note a:hover {
-  color: #f5f7fc;
-  text-decoration: underline;
-}
 #home .hero .hero-proof {
   margin-top: clamp(2.5rem, 5vw, 4rem);
   padding-top: 1.25rem;
@@ -743,10 +717,6 @@ footer .footer-contact a {
   }
   #home .hero .hero-layout {
     display: block;
-  }
-  #home .hero .studio-note {
-    max-width: 620px;
-    margin-top: 2rem;
   }
   #home .service-section .section-heading,
   #home .template-showcase .showcase-heading {
