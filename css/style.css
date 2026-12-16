@@ -323,6 +323,11 @@ footer .footer-contact a {
   overflow-wrap: anywhere;
   color: rgba(245, 247, 252, 0.78);
 }
+footer .footer-contact a[href^="mailto:"] {
+  overflow-wrap: normal;
+  font-size: clamp(0.75rem, 0.95vw, 0.875rem);
+  white-space: nowrap;
+}
 
 @media (max-width: 850px) {
   nav .nav-links,
@@ -404,7 +409,7 @@ footer .footer-contact a {
   padding: clamp(4rem, 8vw, 7rem) 0;
   color: #f5f7fc;
   background-color: #05070d;
-  background-image: linear-gradient(90deg, rgba(5, 7, 13, 0.82) 0%, rgba(5, 7, 13, 0.58) 48%, rgba(5, 7, 13, 0.36) 100%), linear-gradient(0deg, rgba(5, 7, 13, 0.72), transparent 42%), url("../Assets/Images/bg-hero.png");
+  background-image: linear-gradient(90deg, rgba(5, 7, 13, 0.82) 0%, rgba(5, 7, 13, 0.58) 48%, rgba(5, 7, 13, 0.5) 100%), linear-gradient(0deg, rgba(5, 7, 13, 0.72), transparent 42%), url("../Assets/Images/bg-hero.png");
   background-position: center right;
   background-repeat: no-repeat;
   background-size: cover;

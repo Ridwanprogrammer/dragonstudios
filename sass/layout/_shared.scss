@@ -151,6 +151,12 @@ footer {
     margin: 0.5rem 0;
     overflow-wrap: anywhere;
     color: $text-secondary;
+
+    &[href^="mailto:"] {
+      overflow-wrap: normal;
+      font-size: clamp(0.75rem, 0.95vw, 0.875rem);
+      white-space: nowrap;
+    }
   }
 }
 
