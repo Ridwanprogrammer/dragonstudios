@@ -2,6 +2,9 @@
 node_modules/
 .playwright-mcp/
 /useless/
+/sass/
+/.vscode/
+/.github/
 
 # Sass build cache and generated source maps
 .sass-cache/
