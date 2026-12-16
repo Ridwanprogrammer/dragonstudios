@@ -1,0 +1,512 @@
+@use "../abstracts/variables" as *;
+
+#services {
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(4rem, 8vw, 6.5rem);
+    background:
+      radial-gradient(
+        ellipse at 88% 42%,
+        rgba(37, 99, 235, 0.24),
+        transparent 31rem
+      ),
+      linear-gradient(115deg, #0b1930 0%, #071021 56%, #05070d 100%);
+
+    &::after {
+      position: absolute;
+      top: -8rem;
+      right: max(-7rem, calc((100vw - 1300px) / 2));
+      width: 28rem;
+      height: 28rem;
+      border: 1px solid rgba(37, 99, 235, 0.16);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 2.5rem rgba(37, 99, 235, 0.035),
+        0 0 0 5rem rgba(37, 99, 235, 0.025);
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero-layout {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 0.62fr);
+      align-items: center;
+      gap: clamp(2rem, 7vw, 6rem);
+    }
+
+    .hero-text {
+      max-width: 720px;
+    }
+
+    h1 {
+      max-width: 720px;
+      margin-bottom: 1rem;
+    }
+
+    p:not(.eyebrow) {
+      max-width: 630px;
+      margin: 0;
+      color: $text-secondary;
+      font-size: clamp(1.05rem, 1.7vw, 1.2rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1.75rem;
+
+      .button {
+        gap: 0.6rem;
+      }
+
+      .button-secondary:hover {
+        color: $text-primary;
+        background: rgba(245, 247, 252, 0.08);
+      }
+    }
+
+    .build-summary {
+      padding: 1.5rem;
+      border: 1px solid rgba(245, 247, 252, 0.14);
+      border-radius: $radius;
+      background: linear-gradient(
+        145deg,
+        rgba(18, 38, 68, 0.88),
+        rgba(5, 7, 13, 0.8)
+      );
+      box-shadow:
+        0 1px 0 rgba(245, 247, 252, 0.08) inset,
+        0 18px 42px rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(10px);
+
+      .summary-label {
+        margin: 0 0 1rem;
+        color: $text-primary;
+        font-size: 0.95rem;
+        font-weight: 650;
+      }
+
+      ul {
+        display: grid;
+        gap: 0.85rem;
+      }
+
+      li {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.7rem;
+        color: $text-secondary;
+        font-size: 0.9rem;
+        line-height: 1.45;
+
+        .fa-solid {
+          width: 1.1rem;
+          margin-top: 0.2rem;
+          color: #82aaff;
+        }
+      }
+    }
+  }
+
+  .offer,
+  .pricing,
+  .maintenance {
+    width: min(1120px, calc(100% - 2.5rem));
+    margin-inline: auto;
+    padding-block: clamp(3.25rem, 6vw, 5rem);
+  }
+
+  .pricing,
+  .maintenance {
+    border-top: 1px solid $border;
+
+    header {
+      max-width: 760px;
+      margin-bottom: 2rem;
+
+      h2 {
+        margin-bottom: 0.8rem;
+      }
+
+      p:not(.eyebrow) {
+        margin: 0;
+        color: $text-secondary;
+      }
+    }
+  }
+
+  .offer {
+    position: relative;
+    width: 100%;
+    padding-block: clamp(3.25rem, 6vw, 5rem);
+    border-bottom: 1px solid rgba(245, 247, 252, 0.08);
+    background:
+      radial-gradient(
+        ellipse at 4% 5%,
+        rgba(37, 99, 235, 0.08),
+        transparent 34rem
+      ),
+      linear-gradient(115deg, #0a162b 0%, #0b1930 52%, #081323 100%);
+
+    > .container {
+      width: min(1120px, calc(100% - 2.5rem));
+      margin-inline: auto;
+    }
+
+    header {
+      max-width: 760px;
+      margin-bottom: 2rem;
+
+      h2 {
+        margin-bottom: 0.8rem;
+      }
+
+      p:not(.eyebrow) {
+        margin: 0;
+        color: $text-secondary;
+      }
+    }
+  }
+
+  .services {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+
+    .service {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      min-height: 180px;
+      padding: 1.4rem;
+      border: 1px solid rgba(245, 247, 252, 0.12);
+      border-radius: $radius;
+      background: linear-gradient(
+        145deg,
+        rgba(18, 38, 68, 0.78),
+        rgba(5, 7, 13, 0.64)
+      );
+      box-shadow: 0 1px 0 rgba(245, 247, 252, 0.05) inset;
+      transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+
+      &:hover {
+        transform: translateY(-3px);
+        border-color: rgba(37, 99, 235, 0.62);
+        box-shadow:
+          0 1px 0 rgba(245, 247, 252, 0.08) inset,
+          0 14px 32px rgba(0, 0, 0, 0.22);
+      }
+
+      .service-icon {
+        display: grid;
+        flex: 0 0 2.75rem;
+        width: 2.75rem;
+        height: 2.75rem;
+        place-items: center;
+        border: 1px solid rgba(37, 99, 235, 0.36);
+        border-radius: 10px;
+        color: #82aaff;
+        background: rgba(37, 99, 235, 0.12);
+      }
+
+      .service-info {
+        min-width: 0;
+      }
+
+      h3 {
+        margin: 0.15rem 0 0.5rem;
+      }
+
+      p {
+        margin: 0 0 0.85rem;
+        color: $text-secondary;
+        font-size: 0.94rem;
+        line-height: 1.55;
+      }
+
+      a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #82aaff;
+        font-size: 0.88rem;
+        font-weight: 650;
+
+        .fa-solid {
+          font-size: 0.82em;
+          transition: transform 0.2s ease;
+        }
+
+        &:hover .fa-solid {
+          transform: translateX(3px);
+        }
+      }
+    }
+  }
+
+  .pricing {
+    scroll-margin-top: 6rem;
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 1rem;
+
+    .price-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 1.25rem;
+      border: 1px solid rgba(245, 247, 252, 0.13);
+      border-radius: $radius;
+      background: linear-gradient(155deg, #0d1d37 0%, #0b1930 58%, #081323 100%);
+      box-shadow: 0 1px 0 rgba(245, 247, 252, 0.06) inset;
+
+      .tier {
+        margin: 0 0 0.55rem;
+        color: #82aaff;
+        font-size: 0.85rem;
+        font-weight: 650;
+      }
+
+      h3 {
+        margin: 0;
+        font-size: clamp(1.5rem, 2vw, 1.9rem);
+        letter-spacing: -0.05em;
+        white-space: nowrap;
+      }
+
+      h3 span {
+        color: $primary;
+      }
+
+      .package-fit {
+        min-height: 2.8em;
+        margin: 0.65rem 0 1rem;
+        color: $text-secondary;
+        font-size: 0.86rem;
+        line-height: 1.45;
+      }
+
+      ul {
+        display: grid;
+        gap: 0.7rem;
+        margin: 0 0 1.3rem;
+
+        li {
+          display: flex;
+          align-items: flex-start;
+          gap: 0.55rem;
+          color: $text-secondary;
+          font-size: 0.86rem;
+          line-height: 1.45;
+
+          .fa-solid {
+            flex: 0 0 0.9rem;
+            margin-top: 0.2rem;
+            color: #82aaff;
+            font-size: 0.78rem;
+          }
+        }
+      }
+
+      &.featured-plan {
+        border-color: rgba(37, 99, 235, 0.72);
+        background:
+          radial-gradient(
+            ellipse at 50% 0,
+            rgba(37, 99, 235, 0.2),
+            transparent 19rem
+          ),
+          linear-gradient(155deg, #102748 0%, #0b1930 64%, #081323 100%);
+        box-shadow:
+          0 1px 0 rgba(245, 247, 252, 0.1) inset,
+          0 18px 36px rgba(0, 0, 0, 0.2);
+      }
+    }
+  }
+
+  .package-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(245, 247, 252, 0.12);
+    color: $text-primary;
+    font-size: 0.82rem;
+    font-weight: 650;
+
+    .fa-solid {
+      color: #82aaff;
+      transition: transform 0.2s ease;
+    }
+
+    &:hover {
+      color: #82aaff;
+
+      .fa-solid {
+        transform: translateX(3px);
+      }
+    }
+  }
+
+  .maintenance-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+
+    .maintenance-card {
+      display: flex;
+      flex-direction: column;
+      padding: 1.4rem;
+      border: 1px solid $border;
+      border-radius: $radius;
+      background: linear-gradient(145deg, #0d1d37 0%, #0b1930 75%);
+
+      &.featured-plan {
+        border-color: rgba(37, 99, 235, 0.56);
+      }
+
+      .plan-label {
+        margin: 0 0 0.5rem;
+        color: #82aaff;
+        font-size: 0.88rem;
+        font-weight: 650;
+      }
+
+      h3 {
+        margin: 0 0 1.15rem;
+        font-size: clamp(1.5rem, 2.5vw, 2rem);
+        letter-spacing: -0.05em;
+      }
+
+      h3 span {
+        color: $text-secondary;
+        font-size: 0.95rem;
+        font-weight: 500;
+        letter-spacing: 0;
+      }
+
+      ul {
+        display: grid;
+        gap: 0.65rem;
+        margin-bottom: 1.2rem;
+
+        li {
+          display: flex;
+          align-items: flex-start;
+          gap: 0.55rem;
+          color: $text-secondary;
+          font-size: 0.92rem;
+
+          .fa-solid {
+            flex: 0 0 0.9rem;
+            margin-top: 0.3rem;
+            color: #82aaff;
+            font-size: 0.78rem;
+          }
+        }
+      }
+
+      .package-link {
+        margin-top: auto;
+      }
+    }
+  }
+
+  .pricing-note {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-top: 1.25rem;
+    padding: 1rem 1.2rem;
+    border: 1px solid rgba(245, 247, 252, 0.1);
+    border-radius: 10px;
+    background: rgba(11, 25, 48, 0.68);
+
+    p {
+      margin: 0;
+      color: $text-secondary;
+      font-size: 0.88rem;
+    }
+
+    a {
+      color: $link;
+      font-weight: 650;
+
+      &:hover {
+        color: $link-hover;
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+    }
+  }
+}
+
+@media (max-width: 900px) {
+  #services {
+    .pricing-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero .hero-layout {
+      grid-template-columns: minmax(0, 1fr) minmax(240px, 0.72fr);
+      gap: 2rem;
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  #services {
+    .hero .hero-layout,
+    .services,
+    .pricing-grid,
+    .maintenance-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero {
+      padding-block: 3.5rem;
+
+      .build-summary {
+        padding: 1.2rem;
+      }
+    }
+
+    .services .service {
+      min-height: 0;
+      padding: 1.15rem;
+    }
+
+    .pricing-grid .price-card.featured-plan {
+      order: -1;
+    }
+
+    .pricing-note {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #services .services .service {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
+}

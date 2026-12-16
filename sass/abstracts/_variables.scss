@@ -1,0 +1,28 @@
+$primary: #2563eb;
+$primary-light: #2563eb;
+$button-hover: #1d4ed8;
+
+$bg-body: #05070d;
+$bg-surface: #0b1930;
+
+$text-primary: #f5f7fc;
+$text-secondary: rgba(#f5f7fc, 0.78);
+$text-muted: rgba(#f5f7fc, 0.62);
+
+$link: $primary;
+$link-hover: #2563eb;
+
+$border: rgba(#f5f7fc, 0.16);
+$input-border: rgba(#f5f7fc, 0.32);
+
+$navbar-bg: $bg-body;
+$footer-bg: $bg-body;
+
+$radius: 14px;
+
+$font-body: "Inter", Arial, sans-serif;
+$font-heading: "Inter", Arial, sans-serif;
+$font-brand: "Orbitron", "Inter", sans-serif;
+
+$transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+$transition-slow: opacity 0.25s ease, transform 0.25s ease;

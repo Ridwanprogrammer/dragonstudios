@@ -1,0 +1,242 @@
+@use "../abstracts/variables" as *;
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 5rem;
+  padding: 0.7rem max(1.25rem, calc((100vw - 1120px) / 2));
+  color: $text-primary;
+  background: $navbar-bg;
+  border-bottom: 1px solid rgba(245, 247, 252, 0.14);
+
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .logo_icon {
+    width: 2.7rem;
+    height: 2.7rem;
+    object-fit: contain;
+  }
+
+  .text_logo {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.3rem;
+    font-family: $font-brand;
+    font-size: clamp(0.9rem, 1.5vw, 1.25rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .dragon-word {
+    color: $text-primary;
+  }
+
+  .studios-word {
+    color: $primary-light;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.45rem, 1.7vw, 1.6rem);
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.5rem;
+      padding: 0.45rem 0.6rem;
+      border-bottom: 2px solid transparent;
+      color: $text-secondary;
+      font-size: 0.9rem;
+      font-weight: 550;
+      transition: $transition;
+
+      &:hover,
+      &.active {
+        color: $text-primary;
+        border-bottom-color: $primary-light;
+      }
+    }
+  }
+
+  .call-to-action {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.6rem;
+    padding: 0.55rem 0.9rem;
+    border: 1px solid $primary;
+    border-radius: 999px;
+    color: $text-primary;
+    background: $primary;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: $transition;
+
+    &:hover {
+      border-color: $button-hover;
+      color: $text-primary;
+      background: $button-hover;
+    }
+  }
+
+  .menu {
+    display: none;
+  }
+
+  .dropdown-menu {
+    display: none;
+  }
+}
+
+footer {
+  display: grid;
+  grid-template-columns: minmax(230px, 1.5fr) repeat(3, minmax(130px, 1fr));
+  gap: 2.5rem;
+  padding: 3.5rem max(1.25rem, calc((100vw - 1120px) / 2));
+  color: $text-secondary;
+  background: $footer-bg;
+  font-size: 0.92rem;
+
+  .logo-footer {
+    .logo_icon {
+      width: 2.8rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .text_logo {
+      margin-bottom: 0.8rem;
+      font-family: $font-brand;
+      font-size: 1.05rem;
+    }
+
+    p {
+      max-width: 20rem;
+      margin: 0;
+      color: $text-secondary;
+    }
+  }
+
+  .footer-comp {
+    h3 {
+      margin: 0 0 0.85rem;
+      color: $text-primary;
+      font-size: 0.95rem;
+      font-weight: 650;
+    }
+
+    li {
+      margin: 0.45rem 0;
+      color: $text-secondary;
+    }
+
+    a:hover {
+      color: $primary-light;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+
+  .footer-contact a {
+    display: block;
+    margin: 0.5rem 0;
+    overflow-wrap: anywhere;
+    color: $text-secondary;
+  }
+}
+
+@media (max-width: 850px) {
+  nav {
+    .nav-links,
+    .call-to-action {
+      display: none;
+    }
+
+    .menu {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.75rem;
+      height: 2.75rem;
+      padding: 0;
+      border: 1px solid rgba(245, 247, 252, 0.3);
+      border-radius: $radius;
+      background: transparent;
+      cursor: pointer;
+
+      img {
+        width: 1.35rem;
+        height: 1.35rem;
+      }
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      left: 0;
+      display: grid;
+      gap: 0.25rem;
+      padding: 0.65rem 1.25rem 1rem;
+      background: $navbar-bg;
+      border-bottom: 1px solid rgba(245, 247, 252, 0.16);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-0.4rem);
+      transition: $transition-slow;
+      visibility: hidden;
+
+      &.open {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+        visibility: visible;
+      }
+
+      a {
+        display: block;
+        padding: 0.7rem 0;
+        border-bottom: 1px solid rgba(245, 247, 252, 0.1);
+        color: $text-secondary;
+      }
+
+      a:hover,
+      a.active {
+        color: $text-primary;
+      }
+    }
+  }
+}
+
+@media (max-width: 700px) {
+  footer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.25rem;
+    padding-block: 2.5rem;
+
+    .logo-footer,
+    .footer-contact {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+@media (max-width: 420px) {
+  nav {
+    padding-inline: 1rem;
+  }
+
+  footer {
+    grid-template-columns: 1fr 1fr;
+    font-size: 0.85rem;
+  }
+}
