@@ -860,136 +860,307 @@ footer .footer-contact a {
     grid-template-columns: 1fr;
   }
 }
-#services .hero,
+#services .hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(4rem, 8vw, 6.5rem);
+  background: radial-gradient(ellipse at 88% 42%, rgba(37, 99, 235, 0.24), transparent 31rem), linear-gradient(115deg, #0b1930 0%, #071021 56%, #05070d 100%);
+}
+#services .hero::after {
+  position: absolute;
+  top: -8rem;
+  right: max(-7rem, (100vw - 1300px) / 2);
+  width: 28rem;
+  height: 28rem;
+  border: 1px solid rgba(37, 99, 235, 0.16);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2.5rem rgba(37, 99, 235, 0.035), 0 0 0 5rem rgba(37, 99, 235, 0.025);
+  content: "";
+  pointer-events: none;
+}
+#services .hero .hero-layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 0.62fr);
+  align-items: center;
+  gap: clamp(2rem, 7vw, 6rem);
+}
+#services .hero .hero-text {
+  max-width: 720px;
+}
+#services .hero h1 {
+  max-width: 720px;
+  margin-bottom: 1rem;
+}
+#services .hero p:not(.eyebrow) {
+  max-width: 630px;
+  margin: 0;
+  color: rgba(245, 247, 252, 0.78);
+  font-size: clamp(1.05rem, 1.7vw, 1.2rem);
+}
+#services .hero .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1.75rem;
+}
+#services .hero .hero-actions .button {
+  gap: 0.6rem;
+}
+#services .hero .hero-actions .button-secondary:hover {
+  color: #f5f7fc;
+  background: rgba(245, 247, 252, 0.08);
+}
+#services .hero .build-summary {
+  padding: 1.5rem;
+  border: 1px solid rgba(245, 247, 252, 0.14);
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(18, 38, 68, 0.88), rgba(5, 7, 13, 0.8));
+  box-shadow: 0 1px 0 rgba(245, 247, 252, 0.08) inset, 0 18px 42px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(10px);
+}
+#services .hero .build-summary .summary-label {
+  margin: 0 0 1rem;
+  color: #f5f7fc;
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+#services .hero .build-summary ul {
+  display: grid;
+  gap: 0.85rem;
+}
+#services .hero .build-summary li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  color: rgba(245, 247, 252, 0.78);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+#services .hero .build-summary li .fa-solid {
+  width: 1.1rem;
+  margin-top: 0.2rem;
+  color: #82aaff;
+}
 #services .offer,
 #services .pricing,
 #services .maintenance {
   width: min(1120px, 100% - 2.5rem);
   margin-inline: auto;
-  padding-block: clamp(3.5rem, 7vw, 6rem);
+  padding-block: clamp(3.25rem, 6vw, 5rem);
 }
-#services .hero {
-  padding-top: clamp(4.5rem, 9vw, 7rem);
-}
-#services .hero .hero-text {
-  max-width: 760px;
-}
-#services .hero h1 {
-  margin-bottom: 1rem;
-}
-#services .hero p:not(.eyebrow) {
-  max-width: 670px;
-  margin: 0;
-  color: rgba(245, 247, 252, 0.78);
-  font-size: 1.08rem;
-}
-#services .offer,
 #services .pricing,
 #services .maintenance {
   border-top: 1px solid rgba(245, 247, 252, 0.16);
 }
-#services .offer header,
 #services .pricing header,
 #services .maintenance header {
   max-width: 760px;
   margin-bottom: 2rem;
 }
-#services .offer header h2,
 #services .pricing header h2,
 #services .maintenance header h2 {
   margin-bottom: 0.8rem;
 }
-#services .offer header p:not(.eyebrow),
 #services .pricing header p:not(.eyebrow),
 #services .maintenance header p:not(.eyebrow) {
+  margin: 0;
+  color: rgba(245, 247, 252, 0.78);
+}
+#services .offer {
+  position: relative;
+  width: 100%;
+  padding-block: clamp(3.25rem, 6vw, 5rem);
+  border-bottom: 1px solid rgba(245, 247, 252, 0.08);
+  background: radial-gradient(ellipse at 4% 5%, rgba(37, 99, 235, 0.08), transparent 34rem), linear-gradient(115deg, #0a162b 0%, #0b1930 52%, #081323 100%);
+}
+#services .offer > .container {
+  width: min(1120px, 100% - 2.5rem);
+  margin-inline: auto;
+}
+#services .offer header {
+  max-width: 760px;
+  margin-bottom: 2rem;
+}
+#services .offer header h2 {
+  margin-bottom: 0.8rem;
+}
+#services .offer header p:not(.eyebrow) {
   margin: 0;
   color: rgba(245, 247, 252, 0.78);
 }
 #services .services {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 2.5rem;
+  gap: 1rem;
 }
 #services .services .service {
-  display: block;
-  padding: 1.25rem;
-  border: 1px solid rgba(245, 247, 252, 0.16);
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  min-height: 180px;
+  padding: 1.4rem;
+  border: 1px solid rgba(245, 247, 252, 0.12);
   border-radius: 14px;
-  background: #0b1930;
+  background: linear-gradient(145deg, rgba(18, 38, 68, 0.78), rgba(5, 7, 13, 0.64));
+  box-shadow: 0 1px 0 rgba(245, 247, 252, 0.05) inset;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
-#services .services .service .fa-solid {
-  margin-bottom: 0.8rem;
-  color: #2563eb;
-  font-size: 1.25rem;
+#services .services .service:hover {
+  transform: translateY(-3px);
+  border-color: rgba(37, 99, 235, 0.62);
+  box-shadow: 0 1px 0 rgba(245, 247, 252, 0.08) inset, 0 14px 32px rgba(0, 0, 0, 0.22);
+}
+#services .services .service .service-icon {
+  display: grid;
+  flex: 0 0 2.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid rgba(37, 99, 235, 0.36);
+  border-radius: 10px;
+  color: #82aaff;
+  background: rgba(37, 99, 235, 0.12);
+}
+#services .services .service .service-info {
+  min-width: 0;
 }
 #services .services .service h3 {
-  margin-bottom: 0.5rem;
+  margin: 0.15rem 0 0.5rem;
 }
 #services .services .service p {
-  max-width: 34rem;
-  margin: 0;
+  margin: 0 0 0.85rem;
   color: rgba(245, 247, 252, 0.78);
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+#services .services .service a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #82aaff;
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+#services .services .service a .fa-solid {
+  font-size: 0.82em;
+  transition: transform 0.2s ease;
+}
+#services .services .service a:hover .fa-solid {
+  transform: translateX(3px);
+}
+#services .pricing {
+  scroll-margin-top: 6rem;
 }
 #services .pricing-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.5rem;
+  align-items: stretch;
+  gap: 1rem;
 }
 #services .pricing-grid .price-card {
-  padding: 1.3rem;
-  border: 1px solid rgba(245, 247, 252, 0.16);
-  border-top: 2px solid #f5f7fc;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid rgba(245, 247, 252, 0.13);
   border-radius: 14px;
-  background: #0b1930;
+  background: linear-gradient(155deg, #0d1d37 0%, #0b1930 58%, #081323 100%);
+  box-shadow: 0 1px 0 rgba(245, 247, 252, 0.06) inset;
 }
 #services .pricing-grid .price-card .tier {
-  margin: 0 0 0.3rem;
-  color: rgba(245, 247, 252, 0.62);
-  font-size: 0.9rem;
-  font-weight: 600;
+  margin: 0 0 0.55rem;
+  color: #82aaff;
+  font-size: 0.85rem;
+  font-weight: 650;
 }
 #services .pricing-grid .price-card h3 {
-  margin: 0 0 1rem;
-  font-size: clamp(1.5rem, 2.3vw, 2rem);
+  margin: 0;
+  font-size: clamp(1.5rem, 2vw, 1.9rem);
   letter-spacing: -0.05em;
+  white-space: nowrap;
 }
 #services .pricing-grid .price-card h3 span {
   color: #2563eb;
 }
+#services .pricing-grid .price-card .package-fit {
+  min-height: 2.8em;
+  margin: 0.65rem 0 1rem;
+  color: rgba(245, 247, 252, 0.78);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
 #services .pricing-grid .price-card ul {
   display: grid;
-  gap: 0.65rem;
+  gap: 0.7rem;
+  margin: 0 0 1.3rem;
 }
 #services .pricing-grid .price-card ul li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
   color: rgba(245, 247, 252, 0.78);
-  font-size: 0.92rem;
-  line-height: 1.5;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+#services .pricing-grid .price-card ul li .fa-solid {
+  flex: 0 0 0.9rem;
+  margin-top: 0.2rem;
+  color: #82aaff;
+  font-size: 0.78rem;
 }
 #services .pricing-grid .price-card.featured-plan {
-  border-top-color: #2563eb;
+  border-color: rgba(37, 99, 235, 0.72);
+  background: radial-gradient(ellipse at 50% 0, rgba(37, 99, 235, 0.2), transparent 19rem), linear-gradient(155deg, #102748 0%, #0b1930 64%, #081323 100%);
+  box-shadow: 0 1px 0 rgba(245, 247, 252, 0.1) inset, 0 18px 36px rgba(0, 0, 0, 0.2);
+}
+#services .package-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(245, 247, 252, 0.12);
+  color: #f5f7fc;
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+#services .package-link .fa-solid {
+  color: #82aaff;
+  transition: transform 0.2s ease;
+}
+#services .package-link:hover {
+  color: #82aaff;
+}
+#services .package-link:hover .fa-solid {
+  transform: translateX(3px);
 }
 #services .maintenance-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2.5rem;
+  gap: 1rem;
 }
 #services .maintenance-grid .maintenance-card {
-  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  padding: 1.4rem;
   border: 1px solid rgba(245, 247, 252, 0.16);
-  border-top: 2px solid #f5f7fc;
   border-radius: 14px;
-  background: #0b1930;
+  background: linear-gradient(145deg, #0d1d37 0%, #0b1930 75%);
 }
 #services .maintenance-grid .maintenance-card.featured-plan {
-  border-top-color: #2563eb;
+  border-color: rgba(37, 99, 235, 0.56);
 }
 #services .maintenance-grid .maintenance-card .plan-label {
-  margin: 0 0 0.3rem;
-  color: rgba(245, 247, 252, 0.62);
-  font-weight: 600;
+  margin: 0 0 0.5rem;
+  color: #82aaff;
+  font-size: 0.88rem;
+  font-weight: 650;
 }
 #services .maintenance-grid .maintenance-card h3 {
-  margin: 0 0 1rem;
+  margin: 0 0 1.15rem;
   font-size: clamp(1.5rem, 2.5vw, 2rem);
   letter-spacing: -0.05em;
 }
@@ -1001,17 +1172,40 @@ footer .footer-contact a {
 }
 #services .maintenance-grid .maintenance-card ul {
   display: grid;
+  gap: 0.65rem;
+  margin-bottom: 1.2rem;
+}
+#services .maintenance-grid .maintenance-card ul li {
+  display: flex;
+  align-items: flex-start;
   gap: 0.55rem;
   color: rgba(245, 247, 252, 0.78);
+  font-size: 0.92rem;
+}
+#services .maintenance-grid .maintenance-card ul li .fa-solid {
+  flex: 0 0 0.9rem;
+  margin-top: 0.3rem;
+  color: #82aaff;
+  font-size: 0.78rem;
+}
+#services .maintenance-grid .maintenance-card .package-link {
+  margin-top: auto;
 }
 #services .pricing-note {
-  margin-top: 1.7rem;
-  padding-top: 1rem;
-  border-top: 1px solid rgba(245, 247, 252, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 1.25rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid rgba(245, 247, 252, 0.1);
+  border-radius: 10px;
+  background: rgba(11, 25, 48, 0.68);
 }
 #services .pricing-note p {
-  margin: 0.45rem 0;
+  margin: 0;
   color: rgba(245, 247, 252, 0.78);
+  font-size: 0.88rem;
 }
 #services .pricing-note a {
   color: #2563eb;
@@ -1027,12 +1221,42 @@ footer .footer-contact a {
   #services .pricing-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  #services .hero .hero-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 0.72fr);
+    gap: 2rem;
+  }
 }
 @media (max-width: 640px) {
+  #services .hero .hero-layout,
   #services .services,
   #services .pricing-grid,
   #services .maintenance-grid {
     grid-template-columns: 1fr;
+  }
+  #services .hero {
+    padding-block: 3.5rem;
+  }
+  #services .hero .build-summary {
+    padding: 1.2rem;
+  }
+  #services .services .service {
+    min-height: 0;
+    padding: 1.15rem;
+  }
+  #services .pricing-grid .price-card.featured-plan {
+    order: -1;
+  }
+  #services .pricing-note {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #services .services .service {
+    transition: none;
+  }
+  #services .services .service:hover {
+    transform: none;
   }
 }
 #ready-websites .hero,

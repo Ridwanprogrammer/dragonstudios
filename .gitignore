@@ -1,6 +1,7 @@
 # Dependencies and local tooling
 node_modules/
 .playwright-mcp/
+/useless/
 
 # Sass build cache and generated source maps
 .sass-cache/
