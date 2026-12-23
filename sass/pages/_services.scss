@@ -144,13 +144,13 @@
     width: 100%;
     padding-block: clamp(3.25rem, 6vw, 5rem);
     border-bottom: 1px solid rgba(245, 247, 252, 0.08);
-    background:
-      radial-gradient(
-        ellipse at 4% 5%,
-        rgba(37, 99, 235, 0.08),
-        transparent 34rem
-      ),
-      linear-gradient(115deg, #0a162b 0%, #0b1930 52%, #081323 100%);
+    // background:
+    //   radial-gradient(
+    //     ellipse at 4% 5%,
+    //     rgba(37, 99, 235, 0.08),
+    //     transparent 34rem
+    //   ),
+    //   linear-gradient(115deg, #0a162b 0%, #0b1930 52%, #081323 100%);
 
     > .container {
       width: min(1120px, calc(100% - 2.5rem));
@@ -268,7 +268,12 @@
       padding: 1.25rem;
       border: 1px solid rgba(245, 247, 252, 0.13);
       border-radius: $radius;
-      background: linear-gradient(155deg, #0d1d37 0%, #0b1930 58%, #081323 100%);
+      background: linear-gradient(
+        155deg,
+        #0d1d37 0%,
+        #0b1930 58%,
+        #081323 100%
+      );
       box-shadow: 0 1px 0 rgba(245, 247, 252, 0.06) inset;
 
       .tier {

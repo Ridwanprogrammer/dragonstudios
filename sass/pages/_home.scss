@@ -227,25 +227,25 @@
     position: relative;
     overflow: hidden;
     padding-block: clamp(3.5rem, 7vw, 5.5rem);
-    border-top: 1px solid rgba(245, 247, 252, 0.1);
-    border-bottom: 1px solid rgba(245, 247, 252, 0.1);
-    background:
-      radial-gradient(
-        ellipse at 95% 0%,
-        rgba(37, 99, 235, 0.2),
-        transparent 38rem
-      ),
-      linear-gradient(120deg, #0b1930 0%, #071021 58%, #05070d 100%);
+    // border-top: 1px solid rgba(245, 247, 252, 0.1);
+    // border-bottom: 1px solid rgba(245, 247, 252, 0.1);
+    // background:
+    //   radial-gradient(
+    //     ellipse at 95% 0%,
+    //     rgba(37, 99, 235, 0.2),
+    //     transparent 38rem
+    //   ),
+    //   linear-gradient(120deg, #0b1930 0%, #071021 58%, #05070d 100%);
 
-    &::before {
-      position: absolute;
-      top: 0;
-      left: max(1.25rem, calc((100vw - 1120px) / 2));
-      width: 4rem;
-      height: 2px;
-      background: $primary;
-      content: "";
-    }
+    // &::before {
+    //   position: absolute;
+    //   top: 0;
+    //   left: max(1.25rem, calc((100vw - 1120px) / 2));
+    //   width: 4rem;
+    //   height: 2px;
+    //   background: $primary;
+    //   content: "";
+    // }
 
     .showcase-heading {
       display: flex;
