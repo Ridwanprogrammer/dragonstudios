@@ -11,21 +11,30 @@
   }
 
   .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    align-items: end;
+    gap: clamp(2rem, 7vw, 6rem);
     padding-top: clamp(4.5rem, 9vw, 7rem);
-
-    .hero-text {
-      max-width: 780px;
-    }
+    padding-bottom: clamp(3rem, 6vw, 4.5rem);
+    border-bottom: 1px solid $border;
 
     h1 {
+      max-width: 14ch;
       margin-bottom: 1rem;
     }
 
-    p:not(.eyebrow) {
-      max-width: 670px;
+    .hero-detail > p {
+      max-width: 34rem;
       margin: 0 0 1.5rem;
       color: $text-secondary;
       font-size: 1.08rem;
+    }
+
+    .anchors {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
     }
   }
 
@@ -191,6 +200,11 @@
 
 @media (max-width: 700px) {
   #ready-websites {
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
     .template-grid,
     .how-it-works .process-list {
       grid-template-columns: 1fr;

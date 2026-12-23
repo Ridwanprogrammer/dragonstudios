@@ -52,7 +52,7 @@ const revealPageContent = () => {
 
 const canvas = document.createElement("canvas");
 const context = canvas.getContext("2d");
-const connectionDistance = 210;
+const connectionDistance = 220;
 const particleSpeed = 12.8;
 
 if (context) {
@@ -94,9 +94,14 @@ if (context) {
         );
 
         if (distance < connectionDistance) {
-          const opacity = (1 - distance / connectionDistance) * 0.15;
-          context.strokeStyle = `rgba(37, 99, 235, ${opacity})`;
-          context.lineWidth = 0.7;
+          const highlighted = particle.highlight || other.highlight;
+          const opacity =
+            (1 - distance / connectionDistance) *
+            (highlighted ? 0.3 : 0.2);
+          context.strokeStyle = highlighted
+            ? `rgba(0, 153, 255, ${opacity})`
+            : `rgba(37, 99, 235, ${opacity})`;
+          context.lineWidth = highlighted ? 0.9 : 0.75;
           context.beginPath();
           context.moveTo(particle.x, particle.y);
           context.lineTo(other.x, other.y);
@@ -104,10 +109,23 @@ if (context) {
         }
       }
 
-      context.fillStyle = "rgba(45, 130, 255, 0.48)";
+      context.fillStyle = particle.highlight
+        ? "rgba(0, 195, 255, 0.95)"
+        : "rgba(45, 130, 255, 0.62)";
+      context.shadowColor = particle.highlight
+        ? "rgba(0, 170, 255, 0.9)"
+        : "transparent";
+      context.shadowBlur = particle.highlight ? 12 : 0;
       context.beginPath();
-      context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+      context.arc(
+        particle.x,
+        particle.y,
+        particle.radius,
+        0,
+        Math.PI * 2,
+      );
       context.fill();
+      context.shadowBlur = 0;
     }
 
     frameId = requestAnimationFrame(draw);
@@ -129,15 +147,16 @@ if (context) {
     context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
 
     const count = Math.min(
-      160,
-      Math.max(40, Math.round((width * height) / 11000)),
+      185,
+      Math.max(48, Math.round((width * height) / 9000)),
     );
     particles = Array.from({ length: count }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
       vx: (Math.random() - 0.5) * particleSpeed,
       vy: (Math.random() - 0.5) * particleSpeed,
-      radius: 0.7 + Math.random() * 1.1,
+      radius: 0.8 + Math.random() * 1.2,
+      highlight: Math.random() < 0.12,
     }));
     scheduleDraw();
   };
@@ -166,7 +185,7 @@ if (siteLoader) {
       finishLoader();
     }
   });
-  window.setTimeout(finishLoader, 4000);
+  window.setTimeout(finishLoader, 5000);
 } else {
   revealPageContent();
 }
