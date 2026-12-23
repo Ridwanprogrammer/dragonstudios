@@ -1,10 +1,11 @@
 document.documentElement.classList.add("js-ready");
 
+const siteLoader = document.querySelector(".site-loader");
 const navbar = document.querySelector("body > nav");
 
 if (navbar) {
   const updateNavbar = () => {
-    navbar.classList.toggle("is-scrolled", window.scrollY > window.innerHeight);
+    navbar.classList.toggle("is-scrolled", window.scrollY > 0);
   };
 
   window.addEventListener("scroll", updateNavbar, { passive: true });
@@ -12,33 +13,42 @@ if (navbar) {
   updateNavbar();
 }
 
-const revealSections = document.querySelectorAll("main > section, footer");
+let pageContentStarted = false;
 
-if ("IntersectionObserver" in window) {
-  const revealObserver = new IntersectionObserver(
-    (entries, observer) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    {
-      rootMargin: "0px 0px -40px 0px",
-      threshold: 0,
-    },
-  );
+const revealPageContent = () => {
+  if (pageContentStarted) {
+    return;
+  }
 
-  revealSections.forEach((section) => {
-    section.classList.add("scroll-reveal");
-    revealObserver.observe(section);
-  });
-} else {
-  revealSections.forEach((section) => {
-    section.classList.add("is-visible");
-  });
-}
+  pageContentStarted = true;
+  const revealSections = document.querySelectorAll("main > section, footer");
+
+  if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        rootMargin: "0px 0px -40px 0px",
+        threshold: 0,
+      },
+    );
+
+    revealSections.forEach((section) => {
+      section.classList.add("scroll-reveal");
+      revealObserver.observe(section);
+    });
+  } else {
+    revealSections.forEach((section) => {
+      section.classList.add("is-visible");
+    });
+  }
+};
 
 const canvas = document.createElement("canvas");
 const context = canvas.getContext("2d");
@@ -48,7 +58,11 @@ const particleSpeed = 12.8;
 if (context) {
   canvas.className = "background-network";
   canvas.setAttribute("aria-hidden", "true");
-  document.body.prepend(canvas);
+  if (siteLoader) {
+    siteLoader.prepend(canvas);
+  } else {
+    document.body.prepend(canvas);
+  }
 
   let width = 0;
   let height = 0;
@@ -130,6 +144,31 @@ if (context) {
 
   resize();
   window.addEventListener("resize", resize, { passive: true });
+}
+
+if (siteLoader) {
+  let loaderFinished = false;
+  const finishLoader = () => {
+    if (loaderFinished) {
+      return;
+    }
+
+    loaderFinished = true;
+    if (context && siteLoader.contains(canvas)) {
+      document.body.prepend(canvas);
+    }
+    siteLoader.remove();
+    revealPageContent();
+  };
+
+  siteLoader.addEventListener("animationend", (event) => {
+    if (event.target === siteLoader && event.animationName === "loader-exit") {
+      finishLoader();
+    }
+  });
+  window.setTimeout(finishLoader, 4000);
+} else {
+  revealPageContent();
 }
 
 const yearNode = document.querySelector("[data-year]");

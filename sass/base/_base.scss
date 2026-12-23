@@ -55,6 +55,126 @@ body {
   pointer-events: none;
 }
 
+.site-loader {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: $text-primary;
+  background:
+    radial-gradient(
+      ellipse at 16% 12%,
+      rgba(37, 99, 235, 0.16),
+      transparent 42%
+    ),
+    radial-gradient(
+      ellipse at 84% 78%,
+      rgba(45, 130, 255, 0.09),
+      transparent 38%
+    ),
+    linear-gradient(145deg, #05070d 8%, #081326 54%, #05070d 100%);
+  animation: loader-exit 450ms ease 2.4s forwards;
+
+  > .background-network {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.loader-brand {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 5rem;
+}
+
+.loader-mark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(3.5rem, 6vw, 4.5rem);
+  height: clamp(3.5rem, 6vw, 4.5rem);
+  object-fit: contain;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.72);
+  animation: loader-mark-sequence 1.35s cubic-bezier(0.2, 0.65, 0.3, 1) both;
+}
+
+.loader-wordmark {
+  position: absolute;
+  top: 50%;
+  left: calc(50% - 2.5rem);
+  display: flex;
+  gap: 0.3rem;
+  color: $text-primary;
+  font-family: $font-brand;
+  font-size: clamp(0.95rem, 2vw, 1.3rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  opacity: 0;
+  transform: translate(-1.25rem, -50%);
+  white-space: nowrap;
+  animation: loader-wordmark-in 700ms cubic-bezier(0.2, 0.65, 0.3, 1) 800ms both;
+
+  span + span {
+    color: $primary-light;
+  }
+}
+
+.loader-caption {
+  position: absolute;
+  z-index: 1;
+  bottom: clamp(2rem, 7vh, 4rem);
+  margin: 0;
+  color: $text-muted;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  opacity: 0;
+  animation: loader-caption-in 500ms ease-out 1.45s both;
+}
+
+@keyframes loader-mark-sequence {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.72);
+  }
+
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(calc(-50% - 5rem), -50%) scale(1);
+  }
+}
+
+@keyframes loader-wordmark-in {
+  to {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+}
+
+@keyframes loader-caption-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes loader-exit {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
 main {
   display: block;
 }
@@ -230,6 +350,22 @@ section h3 {
 
   nav {
     transition-duration: 0.28s !important;
+  }
+
+  .site-loader {
+    animation-duration: 450ms !important;
+  }
+
+  .loader-mark {
+    animation-duration: 1.35s !important;
+  }
+
+  .loader-wordmark {
+    animation-duration: 700ms !important;
+  }
+
+  .loader-caption {
+    animation-duration: 500ms !important;
   }
 
   .scroll-reveal {
